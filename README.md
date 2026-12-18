@@ -1,55 +1,49 @@
-# Cadenza
+# Osnove razvoja web i mobilnih aplikacija
 
-Studentski projekt sustava za digitalnu pohranu i organizaciju notnih zapisa te repertoara za probe i nastupe.
+Repozitorij sadrži zadatke iz laboratorijskih vježbi i projektni zadatak
 
-## Planirane komponente
+---
 
-- **Web** — višestranična responzivna aplikacija za pregled, unos i organizaciju nota.
-- **Android** — mobilna aplikacija za pretraživanje i pregled nota te korištenje popisa skladbi.
-- **Server** — zajednički REST API i PostgreSQL baza za web i Android.
+## Projektni zadatak
 
-## Tehnologije
+### Naziv projekta: **Cadenza**
 
-- Web: HTML5, CSS i JavaScript
-- Android: Kotlin
-- Server: Node.js, Express, PostgreSQL, Multer i JWT
+*Sustav za digitalno arhiviranje i organizaciju notnih zapisa*
 
-## Trenutačno stanje
+---
 
-U repozitoriju je započet API: lokalna PostgreSQL konfiguracija, registracija i prijava korisnika, zaštićene rute, početne rute za notne zapise i popise skladbi te upload datoteka. Web i Android aplikacije još su u planu.
+### Opis sustava
+**Cadenza** je sustav koji objedinjuje web aplikaciju i Android mobilnu aplikaciju s ciljem centralizacije i bržeg pretraživanja digitalnih notnih zapisa (PDF i slike). Sustav rješava problem nepreglednosti velikog broja notnih zapisa i materijala podijeljenih po različitim zbirkama, prigodama i tonalitetima.
 
-Projekt je obrazovni prototip; nije namijenjen produkcijskoj upotrebi.
 
-## Lokalno pokretanje API-ja
+### Web aplikacija (projekt/web)
+- Tehnologije: HTML5, CSS3, JavaScript
+- Domena: cadenza.com.hr
+- Uloga: višestranični katalog, pregled lista i unos novih zapisa
 
-Preduvjeti: Node.js i Docker Desktop.
+### Mobilna aplikacija (projekt/android)
+- Tehnologije: Kotlin, Jetpack Compose
+- Uloga: brza pretraga arhive i pregled lista nota tijekom proba i nastupa
 
-U terminalu:
+### Server
+- Tehnologije: Node.js, Express, SQLite, Multer
+- Domena: api.cadenza.com.hr
+- Uloga: REST API, uravljanje bazom podataka i pohrana datoteka
 
-```powershell
-cd server
-Copy-Item .env.example .env
-npm install
-docker compose up -d
-npm run dev
-```
+---
 
-Ako `.env` već postoji, nemojte ga prepisati. API je dostupan na `http://localhost:3000`, a provjera rada na `http://localhost:3000/api/health`.
+## Glavne funkcionalnosti
 
-Za Android emulator koristite `http://10.0.2.2:3000/api` kao API adresu. Lokalni Docker korisnik i lozinka služe samo za razvoj. Ne stavljajte stvarne tajne u Git.
+### Web aplikacija
+Jasno odvojene stranice (Početna, Katalog nota, Raspored/Liste, Unos i kontakt) s responzivnim dizajnom za sve veličine zaslona
 
-## Početne API rute
+- Arhiva nota i filtriranje: prikaz skladbi u obliku kartica s metapodacima (naslov, skladatelj, tonalitet, kategorija...)
+- prikaz rasporeda/popisa skladbi za probe i nastupe
+- unos novih zapisa kroz HTML obrazac
 
-| Metoda | Ruta | Namjena |
-|---|---|---|
-| GET | `/api/health` | Provjera rada API-ja |
-| POST | `/api/auth/register` | Registracija |
-| POST | `/api/auth/login` | Prijava |
-| GET | `/api/auth/me` | Podaci prijavljenog korisnika |
-| GET, POST | `/api/scores` | Pregled i dodavanje vlastitih nota |
-| GET, DELETE | `/api/scores/:id` | Pregled ili brisanje vlastite note |
-| GET | `/api/files/:filename` | Zaštićeno preuzimanje datoteke |
-| GET, POST | `/api/setlists` | Pregled ili izrada repertoara |
-| POST | `/api/setlists/:id/items` | Dodavanje skladbe u repertoar |
+### Mobilna aplikacija
+- Brzo pretraživanje arhive po nazivu, kategoriji, tonalitetu ili oznakama.
+- Otvaranje unaprijed pripremljenih lista ia izvođenje i jednostavno prebacivanje između skladbi 
+- Pregled notnih zapisa
 
-Za zaštićene rute šalje se `Authorization: Bearer <token>`. Upload datoteka trenutačno prima PDF, JPEG, PNG i WebP.
+
