@@ -1,0 +1,28 @@
+# Dependencies and generated files
+**/node_modules/
+**/dist/
+**/build/
+**/.gradle/
+**/local.properties
+
+# Local environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local uploads and database files
+**/uploads/*
+!**/uploads/.gitkeep
+**/data/*
+!**/data/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
