@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/api.js" defer></script>
+    <script src="../js/script.js" defer></script>
+    <title>Cadenza | Unos</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../img/logo.png" alt="Logo">
+            <h1>Cadenza</h1>
+        </div>
+
+        <nav aria-label="Glavni izbornik">
+            <ul>
+                <li><a href="../index.html">Početna</a></li>
+                <li><a href="./katalog.html">Katalog</a></li>
+                <li><a href="./liste.html">Liste</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-label="Korisnički izbornik" id="user-navigation"></nav>
+    </header>
+    <main>
+        <h1>Unos</h1>
+        <p>Ovdje možete unijeti nove glazbene skladbe u katalog.</p>
+        
+        <form action="#" method="post">
+            <label for="title">Naslov skladbe:</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="artist">Izvođač:</label>
+            <input type="text" id="artist" name="artist" required>
+
+            <label for="album">Album:</label>
+            <input type="text" id="album" name="album">
+
+            <label for="year">Godina izdanja:</label>
+            <input type="number" id="year" name="year">
+
+            <label for="genre">Žanr:</label>
+            <input type="text" id="genre" name="genre">
+
+            <label for="file">Datoteka:</label>
+            <input type="file" id="file" name="file" accept=".pdf">
+
+            <button type="submit">Unesi</button>
+        </form>
+    </main>
+    <footer>
+        <div class="prava">
+            <p></p>
+        </div>
+    </footer>
+</body>
+</html>

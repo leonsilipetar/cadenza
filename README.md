@@ -1,9 +1,3 @@
-# Osnove razvoja web i mobilnih aplikacija
-
-Repozitorij sadrži zadatke iz laboratorijskih vježbi i projektni zadatak
-
----
-
 ## Projektni zadatak
 
 ### Naziv projekta: **Cadenza**
